@@ -65,7 +65,11 @@ export function generateRenderRoot(options: ToastOptions & ToastContainerOptions
 
   if (!root) {
     container.className = Default.CSS_NAMESPACE;
-    document.body.appendChild(container);
+    const rootEl = typeof options.container === 'function'
+      ? options.container()
+      : options.container ?? document.body;
+      
+    rootEl.appendChild(container);
   }
 
   if (!existRenderRoot) {

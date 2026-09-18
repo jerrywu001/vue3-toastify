@@ -250,6 +250,12 @@ export interface ToastContainerOptions extends Options {
    * @default -
    */
   containerClassName?: string;
+  /**
+   * Mount toast into a custom DOM element instead of document.body.
+   * Useful inside native <dialog> elements (browser top-layer).
+   * @default document.body
+   */
+  container?: HTMLElement | (() => HTMLElement);
 }
 
 export interface ToastOptions<Data = {}> extends Options {
