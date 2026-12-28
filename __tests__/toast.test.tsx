@@ -42,6 +42,22 @@ describe('toastify', () => {
     expect(id).toEqual(toastId);
   });
 
+  it.each([42, '0042'])('removes a toast with id %s after its exit animation', async (toastId) => {
+    const id = toast('Saving', {
+      toastId,
+      autoClose: false,
+    });
+    const target = await screen.findByTestId(`toast-item-${id}`);
+
+    expect(toast.isActive(id)).toBe(true);
+    toast.remove(id);
+    await fireEvent.animationEnd(target);
+    await promiseTick();
+
+    expect(toast.isActive(id)).toBe(false);
+    expect(target).not.toBeInTheDocument();
+  });
+
   it('Should not use the provided invalid toastId from options', () => {
     const toastId = Symbol('myId') as unknown as Id;
     const id = toast('Hello', { toastId });

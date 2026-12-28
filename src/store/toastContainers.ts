@@ -263,12 +263,13 @@ const ToastActions = {
     }
   },
   dismissCallback(evt: AnimationEvent) {
-    // @ts-ignore
-    const toastId = evt.currentTarget?.id;
-    const node = document.getElementById(toastId);
+    const node = evt.currentTarget as HTMLElement;
 
     if (node) {
       node.removeEventListener('animationend', ToastActions.dismissCallback, false);
+      // DOM ids are strings, but the store compares toast ids by type as well as value.
+      const toastId = getAllToast().find((item) => String(item.toastId) === node.id)?.toastId;
+
       setTimeout(() => {
         ToastActions.remove(toastId);
       });
